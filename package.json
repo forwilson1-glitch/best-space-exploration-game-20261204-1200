@@ -1,0 +1,1 @@
+{"description":"Vespera Drift — a deep-range survey game: pilot a skiff across a seeded star sector, scan six sites, and dock home before the flare.","license":"MIT","name":"vespera-drift","scripts":{"start":"node main.ts"},"type":"module","version":"1.0.0"}
