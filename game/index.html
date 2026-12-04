@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vespera Drift — a deep-range survey</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="1280" height="800"></canvas>
+
+  <header id="hud-top">
+    <div class="hud-group" id="hud-resources">
+      <div class="hud-label">FUEL <span id="hud-fuel-num" class="num">100.0</span></div>
+      <div class="fuel-bar"><div id="hud-fuel"></div></div>
+      <div class="hud-row">
+        <span>SALVAGE <b id="hud-salvage" class="num">0</b></span>
+        <button id="btn-fuel" class="craft" title="25 salvage → +22 fuel">[1] +FUEL</button>
+        <button id="btn-boost" class="craft" title="30 salvage → +35% speed, 12 s">[2] BOOST</button>
+      </div>
+    </div>
+    <div class="hud-group hud-center">
+      <div id="hud-clock" class="num">04:00</div>
+      <div id="hud-seed" class="dim">SECTOR —</div>
+    </div>
+    <div class="hud-group hud-right">
+      <div class="hud-label">SURVEY <span id="hud-survey" class="num">0%</span></div>
+      <div id="hud-survey-ring"></div>
+      <div id="hud-pips"></div>
+    </div>
+  </header>
+
+  <aside id="log-panel">
+    <div class="log-title">DISCOVERY LOG</div>
+    <ul id="log-list"></ul>
+  </aside>
+
+  <div id="controls-hint">
+    <span><b>W / ↑</b> thrust</span><span><b>A D / ← →</b> steer</span><span><b>S / ↓</b> brake</span><span>hold still near a site to scan</span>
+    <button id="btn-mute">Sound: on (M)</button>
+  </div>
+
+  <div id="banner" class="hidden">
+    <div id="banner-title"></div>
+    <div id="banner-text"></div>
+  </div>
+
+  <div id="overlay-title" class="overlay">
+    <div class="overlay-card">
+      <div class="kicker">MAKE.FUN · DEEP-RANGE SURVEY</div>
+      <h1>VESPERA DRIFT</h1>
+      <p class="tagline">Six uncharted sites. One skiff. 240 seconds before the flare.</p>
+      <p class="brief">Thrust with <b>W</b>, steer with <b>A / D</b>, brake with <b>S</b>. Hold still inside a
+      site's ring to scan it — each discovery changes your route: fuel pods, a slipstream,
+      faster scans, more time. Survey all six, then dock at Home Station.</p>
+      <button id="btn-start" class="big-btn">Launch survey</button>
+      <p class="dim small">Fuel burns on thrust · scanning needs speed under 80 px/s · salvage crafts fuel and boost</p>
+    </div>
+  </div>
+
+  <div id="overlay-end" class="overlay hidden">
+    <div class="overlay-card">
+      <h1 id="end-title" class="end-title">SECTOR SURVEYED</h1>
+      <p id="end-text" class="brief"></p>
+      <button id="btn-restart" class="big-btn">Fly again</button>
+    </div>
+  </div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
